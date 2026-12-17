@@ -1,3 +1,17 @@
+import logging
+import os
+
+# Must run before the Flask app is imported so that Flask gets instrumented.
+if os.getenv("APPLICATIONINSIGHTS_CONNECTION_STRING"):
+    from azure.monitor.opentelemetry import configure_azure_monitor
+    from opentelemetry.instrumentation.logging.handler import LoggingHandler
+
+    configure_azure_monitor()
+    # Keep DEBUG records out of Application Insights.
+    for handler in logging.getLogger().handlers:
+        if isinstance(handler, LoggingHandler):
+            handler.setLevel(logging.INFO)
+
 from document_analyzer.api import api
 from waitress import serve
 from document_analyzer.configuration import get_arguments

@@ -62,6 +62,7 @@ In order to run the application in production mode, some environment variables w
 These being: 
 - `AZURE_COGS_KEY`: The key from the azure cognitive services subscription.
 - `OPENAI_API_KEY`: the key from the azure openai subscription. 
+- `APPLICATIONINSIGHTS_CONNECTION_STRING` (optional): enables Application Insights telemetry (requests, dependencies, logs at INFO and above). Azure App Service sets it automatically when Application Insights is connected. When unset, telemetry is disabled.
 
 They are necessary for communication with the azure resources.
 Restart might be required for these environment variables to be detected by python.
