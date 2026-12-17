@@ -1,25 +1,26 @@
-from langchain_openai.chat_models import AzureChatOpenAI
-from openai import AzureOpenAI
+import os
+
+from langchain_openai import ChatOpenAI
+from openai import OpenAI
 
 from document_analyzer.configuration import get_configuration
 
 
-async def init_azure_chat() -> AzureChatOpenAI:
+async def init_azure_chat() -> ChatOpenAI:
     configuration = get_configuration("azure")
 
-    return AzureChatOpenAI(
-        azure_endpoint=configuration["openai_api_base"],
-        openai_api_version=configuration["openai_api_version"],
-        deployment_name=configuration["deployment_name"],
-        #reasoning_effort= "medium",
+    return ChatOpenAI(
+        base_url=configuration["openai_api_base"],
+        model=configuration["deployment_name"],
+        api_key=os.environ["OPENAI_API_KEY"],
         temperature=0,
         store=True
     )
 
-def init_open_ai_client() -> AzureOpenAI:
+def init_open_ai_client() -> OpenAI:
     configuration = get_configuration("azure")
 
-    return AzureOpenAI(
-        azure_endpoint= configuration["openai_api_base"],
-        api_version = configuration["openai_api_version"],
+    return OpenAI(
+        base_url=configuration["openai_api_base"],
+        api_key=os.environ["OPENAI_API_KEY"]
     )
