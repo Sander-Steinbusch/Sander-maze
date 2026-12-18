@@ -176,25 +176,25 @@ async def store_result(unique_id, content, stop_timestamp):
             conn.close()
 
 @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=4, max=10),
-       retry=retry_if_exception_type(Exception))
+       retry=retry_if_exception_type(Exception), reraise=True)
 async def retry_parse_table_based_extraction(document_filename, chat_model, ocr):
     return await parse_table_based_extraction(document_filename, chat_model, ocr, chunk_size=25)
 
 
 @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=4, max=10),
-       retry=retry_if_exception_type(Exception))
+       retry=retry_if_exception_type(Exception), reraise=True)
 async def retry_parse_enrich_abbreviation(result_extraction, chat_model):
     return await parse_enrich_abbreviation(result_extraction, chat_model)
 
 
 @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=4, max=10),
-       retry=retry_if_exception_type(Exception))
+       retry=retry_if_exception_type(Exception), reraise=True)
 async def retry_parse_enrich_sum(result_extraction_enrich_abbr, chat_model):
     return await parse_enrich_sum(result_extraction_enrich_abbr, chat_model)
 
 
 @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=4, max=10),
-       retry=retry_if_exception_type(Exception))
+       retry=retry_if_exception_type(Exception), reraise=True)
 async def retry_parse_enrich_chapter(result_extraction_enrich_sum, chat_model):
     return await parse_enrich_chapter(result_extraction_enrich_sum, chat_model)
 

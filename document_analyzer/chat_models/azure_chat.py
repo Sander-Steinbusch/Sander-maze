@@ -13,7 +13,6 @@ async def init_azure_chat() -> ChatOpenAI:
         base_url=configuration["openai_api_base"],
         model=configuration["deployment_name"],
         api_key=os.environ["OPENAI_API_KEY"],
-        temperature=0,
         store=True
     )
 

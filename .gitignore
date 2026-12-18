@@ -8,3 +8,4 @@ files/*
 coverage.*
 documents/*
 .azure
+.env
